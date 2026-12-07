@@ -8,7 +8,7 @@ LiteLLM image, and on demand.
 
 | File | What it is |
 |---|---|
-| `Dockerfile` | The proxy image plus `python3 -m ensurepip && python3 -m pip install corveil-litellm` |
+| `Dockerfile` | The proxy image plus `python3 -m ensurepip && python3 -m pip install corveil-litellm`, with the wheel bind-mounted for that step only |
 | `docker-compose.yml` | Postgres for the proxy's keys, the proxy, a fake provider and a fake Corveil |
 | `litellm.config.yaml` | Two models, `claude-e2e` and `gpt-e2e`, plus the two lines from `../examples/config.example.yaml` |
 | `fake_upstream.py` | Stands in for the Anthropic and OpenAI APIs, so no provider key is needed |
