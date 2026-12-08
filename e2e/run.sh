@@ -59,7 +59,7 @@ if [ -z "${E2E_INSTALL:-}" ]; then
   python3 -m pip wheel -q --no-deps -w .work/dist .. >/dev/null
   ls .work/dist
 fi
-docker compose build -q litellm
+docker compose build litellm
 docker compose up -d --wait postgres >/dev/null 2>&1
 docker compose up -d fake-upstream fake-corveil >/dev/null 2>&1
 wait_for 30 "the stand-in Corveil" curl -sf "$FAKE_CORVEIL_URL/health"
